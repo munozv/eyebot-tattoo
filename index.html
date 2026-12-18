@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EYEBOT.TATTOO — Alien Psychedelic Tattoo &amp; 3D Universe</title>
+  <meta name="description" content="Univers futuriste de Chloé (@eyebot.tattoo) — Tatouage Alien Psychedelic à Rouen, bestiaire galactique interactif, avatar 3D, pendentifs et figurines." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,400;0,500;0,600;0,700;1,600&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles/main.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Subtle Starfield & Scanline Backdrop -->
+  <div class="hud-scanlines" aria-hidden="true"></div>
+  <div class="hud-vignette" aria-hidden="true"></div>
+
+  <!-- TOP COMMAND HUD NAVIGATION -->
+  <header class="hud-header" id="hud-header">
+    <a href="#univers" class="brand-lockup" aria-label="EYEBOT.TATTOO Home">
+      <div class="brand-orb" aria-hidden="true">
+        <span class="orb-ring"></span>
+        <span class="orb-eye"></span>
+      </div>
+      <div class="brand-text">
+        <span class="brand-name">EYEBOT<span class="accent">.TATTOO</span></span>
+        <span class="brand-sub">EXPLORATION PROGRAM // ROUEN</span>
+      </div>
+    </a>
+
+    <nav class="hud-nav" id="hud-nav" aria-label="Navigation principale">
+      <a href="#univers" class="nav-link active" data-section="univers">
+        <span class="nav-idx">01</span><span data-i18n="nav.universe">UNIVERS</span>
+      </a>
+      <a href="#systeme-solaire" class="nav-link" data-section="systeme-solaire">
+        <span class="nav-idx">02</span><span data-i18n="nav.solar">BESTIAIRE</span>
+      </a>
+      <a href="#avatar-studio" class="nav-link" data-section="avatar-studio">
+        <span class="nav-idx">03</span><span data-i18n="nav.avatar">AVATAR 3D</span>
+      </a>
+      <a href="#artifacts" class="nav-link" data-section="artifacts">
+        <span class="nav-idx">04</span><span data-i18n="nav.artifacts">ARTIFACTS</span>
+      </a>
+      <a href="#galerie" class="nav-link" data-section="galerie">
+        <span class="nav-idx">05</span><span data-i18n="nav.gallery">GALERIE</span>
+      </a>
+      <a href="#contact" class="nav-link" data-section="contact">
+        <span class="nav-idx">06</span><span data-i18n="nav.contact">CONTACT</span>
+      </a>
+    </nav>
+
+    <div class="hud-controls">
+      <button type="button" class="hud-icon-btn" id="btn-sfx" title="Toggle HUD Sound FX" aria-pressed="false">
+        <span class="sfx-dot"></span>
+        <span class="sfx-label">SFX</span>
+      </button>
+      <button type="button" class="hud-icon-btn" id="btn-lang" title="Changer la langue">
+        <span id="lang-label">FR</span>
+      </button>
+      <button type="button" class="hud-cart-btn" id="btn-open-cart" aria-label="Ouvrir le panier">
+        <span class="cart-icon">◈</span>
+        <span data-i18n="nav.inventory">INVENTAIRE</span>
+        <span class="cart-badge" id="cart-count">0</span>
+      </button>
+      <button type="button" class="hud-menu-btn" id="btn-mobile-menu" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- =====================================================
+         01 // HERO & UNIVERS PRESENTATION (3D INTERACTIVE PLANET)
+    ====================================================== -->
+    <section id="univers" class="section-hero">
+      <div class="hero-canvas-wrap">
+        <canvas id="hero-3d-canvas" aria-label="Planète alien 3D interactive EYEBOT"></canvas>
+      </div>
+
+      <div class="hero-overlay container">
+        <div class="hero-left">
+          <div class="telemetry-pill">
+            <span class="pulse-dot"></span>
+            <span data-i18n="hero.log">LOG//01 · SIGNAL INCONNU DÉTECTÉ · @BLACK.DAHLIA_TATTOOSHOP</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span class="glitch-text" data-text="EYEBOT">EYEBOT</span>
+            <span class="hero-title-sub" data-i18n="hero.subtitle">ALIEN PSYCHEDELIC TATTOO &amp; 3D CREATURES</span>
+          </h1>
+
+          <p class="hero-desc" data-i18n="hero.desc">
+            Bienvenue dans le programme d'exploration de Chloé. Un écosystème bioluminescent où créatures extraterrestres, flore psychédélique, tatouages néon et artefacts 3D prennent vie.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#systeme-solaire" class="btn-cyber btn-primary">
+              <span class="btn-bracket">[</span>
+              <span data-i18n="hero.ctaSolar">EXPLORER LE SYSTÈME SOLAIRE</span>
+              <span class="btn-bracket">]</span>
+            </a>
+            <a href="#avatar-studio" class="btn-cyber btn-secondary">
+              <span data-i18n="hero.ctaAvatar">TESTER SUR AVATAR 3D</span>
+            </a>
+            <button type="button" class="btn-cyber btn-ghost" id="btn-hero-book">
+              <span data-i18n="hero.ctaBook">RÉSERVER UN FLASH</span>
+            </button>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric-card">
+              <span class="metric-val">04</span>
+              <span class="metric-lbl" data-i18n="hero.m1">PLANÈTES EXPLORABLES</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-val">08</span>
+              <span class="metric-lbl" data-i18n="hero.m2">FLASHS DISPONIBLES</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-val">3D</span>
+              <span class="metric-lbl" data-i18n="hero.m3">PENDENTIFS &amp; FIGURINES</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-val">ROUEN</span>
+              <span class="metric-lbl">BLACK DAHLIA STUDIO</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scanner Box inspired by her Reel -->
+        <aside class="hero-scanner-hud" aria-label="Scanner de planète">
+          <div class="scanner-corners">
+            <div class="scanner-header">
+              <span>SCANNER // LIVE</span>
+              <span class="scanner-status">LOCKED</span>
+            </div>
+            <div class="scanner-reticle">
+              <span class="reticle-hint" data-i18n="hero.dragHint">GLISSER POUR ORBITER LA PLANÈTE</span>
+            </div>
+            <div class="scanner-readout">
+              <div class="readout-row">
+                <span class="r-key">PLANET:</span>
+                <span class="r-val accent">EYEBOT-PRIME</span>
+              </div>
+              <div class="readout-row">
+                <span class="r-key">BIOME:</span>
+                <span class="r-val" data-i18n="hero.biomeVal">CORAIL BIOLUMINESCENT</span>
+              </div>
+              <div class="readout-row">
+                <span class="r-key">SPECIMENS:</span>
+                <span class="r-val acid">12 CLASSIFIÉS</span>
+              </div>
+              <div class="readout-row">
+                <span class="r-key">ARTIST:</span>
+                <span class="r-val">CHLOÉ · @EYEBOT.TATTOO</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Lore / Universe Strip -->
+      <div class="universe-strip container">
+        <div class="hud-panel lore-grid">
+          <div class="lore-item">
+            <span class="lore-tag">01 // TATTOO</span>
+            <h2 data-i18n="lore.t1">Couleurs Néon &amp; Bioluminescence</h2>
+            <p data-i18n="lore.d1">Des créatures abyssales, champignons cyclopes et faune alien encrés en dégradés ultra-saturés chez Black Dahlia à Rouen.</p>
+          </div>
+          <div class="lore-item">
+            <span class="lore-tag">02 // 3D &amp; BLENDER</span>
+            <h2 data-i18n="lore.t2">Modélisation 3D &amp; Univers Jeu Vidéo</h2>
+            <p data-i18n="lore.d2">Chaque flash appartient à une planète du système Eyebot. Explore le bestiaire, teste l'emplacement sur avatar 3D et adopte ta créature.</p>
+          </div>
+          <div class="lore-item">
+            <span class="lore-tag">03 // ARTIFACTS</span>
+            <h2 data-i18n="lore.t3">Pendentifs &amp; Figurines Sculptées</h2>
+            <p data-i18n="lore.d3">Des reliques physiques imprimées en résine, finies en chrome liquide ou peintes à la main en petites séries numérotées.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         02 // INTERACTIVE SOLAR SYSTEM & BESTIARY CODEX
+    ====================================================== -->
+    <section id="systeme-solaire" class="section-solar">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">SECTOR 02 // STAR MAP &amp; CODEX</span>
+            <h2 class="section-title" data-i18n="solar.title">SYSTÈME SOLAIRE &amp; BESTIAIRE</h2>
+          </div>
+          <p class="section-lead" data-i18n="solar.lead">
+            Clique sur une planète en orbite pour scanner son biome et découvrir ses flashs disponibles à l'adoption.
+          </p>
+        </div>
+
+        <div class="solar-layout">
+          <!-- Interactive 3D Solar System Canvas -->
+          <div class="solar-viewport hud-panel">
+            <div class="viewport-topbar">
+              <span class="vp-code">NAV-MAP // ORBITAL VIEW</span>
+              <div class="vp-actions">
+                <button type="button" class="vp-chip" id="btn-solar-reset" data-i18n="solar.resetView">VUE GLOBALE</button>
+                <span class="vp-hint" data-i18n="solar.clickHint">CLIQUEZ SUR UNE PLANÈTE</span>
+              </div>
+            </div>
+
+            <div class="solar-canvas-wrap">
+              <canvas id="solar-3d-canvas" aria-label="Carte du système solaire interactive en 3D"></canvas>
+              <div class="planet-hover-tooltip" id="planet-tooltip" hidden></div>
+            </div>
+
+            <!-- Quick Planet Warp Selector Bar -->
+            <div class="planet-dock" id="planet-dock" role="tablist" aria-label="Sélecteur de planètes">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Bestiary Codex Panel -->
+          <aside class="bestiary-panel hud-panel" id="bestiary-panel">
+            <div class="bestiary-header" id="bestiary-header">
+              <!-- Populated by JS -->
+            </div>
+
+            <div class="bestiary-filters">
+              <button type="button" class="filter-chip active" data-flash-filter="all" data-i18n="solar.filterAll">TOUS</button>
+              <button type="button" class="filter-chip" data-flash-filter="available" data-i18n="solar.filterAvail">DISPONIBLES</button>
+              <button type="button" class="filter-chip" data-flash-filter="adopted" data-i18n="solar.filterAdopted">ADOPTÉS</button>
+            </div>
+
+            <div class="bestiary-list" id="bestiary-list">
+              <!-- Populated by JS -->
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         03 // 3D AVATAR TATTOO VISUALIZER
+    ====================================================== -->
+    <section id="avatar-studio" class="section-avatar">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">SECTOR 03 // HOLOBODY SIMULATION</span>
+            <h2 class="section-title" data-i18n="avatar.title">SIMULATEUR AVATAR 3D</h2>
+          </div>
+          <p class="section-lead" data-i18n="avatar.lead">
+            Choisis un flash du bestiaire (ou importe ton visuel) et place-le sur le mannequin chrome 3D pour visualiser le rendu sur le corps.
+          </p>
+        </div>
+
+        <div class="avatar-layout">
+          <!-- Left: Flash Picker -->
+          <div class="avatar-sidebar hud-panel">
+            <div class="panel-title-row">
+              <span class="panel-tag">01 // SELECT FLASH</span>
+              <label class="upload-chip">
+                <input type="file" id="avatar-upload-input" accept="image/*" hidden />
+                <span data-i18n="avatar.upload">+ IMPORTER</span>
+              </label>
+            </div>
+            <div class="avatar-flash-grid" id="avatar-flash-grid">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Center: 3D Chrome Mannequin Viewport -->
+          <div class="avatar-viewport hud-panel">
+            <div class="viewport-topbar">
+              <span class="vp-code">MANNEQUIN-CHROME // V1.0</span>
+              <div class="vp-actions">
+                <button type="button" class="vp-chip" id="btn-avatar-spin" aria-pressed="false" data-i18n="avatar.autoSpin">AUTO-ROTATE</button>
+                <button type="button" class="vp-chip" id="btn-avatar-reset" data-i18n="avatar.reset">RESET</button>
+              </div>
+            </div>
+            <div class="avatar-canvas-wrap">
+              <canvas id="avatar-3d-canvas" aria-label="Avatar chrome 3D interactif"></canvas>
+              <div class="avatar-hud-badge" id="avatar-active-zone">ZONE: AVANT-BRAS DROIT</div>
+            </div>
+          </div>
+
+          <!-- Right: Placement & Transform Controls -->
+          <div class="avatar-controls hud-panel">
+            <span class="panel-tag">02 // PLACEMENT &amp; CALIBRATION</span>
+
+            <div class="control-block">
+              <label class="control-label" data-i18n="avatar.zoneLabel">ZONE DU CORPS</label>
+              <div class="zone-grid" id="avatar-zone-grid">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+
+            <div class="control-block">
+              <div class="slider-head">
+                <label for="ctrl-scale" data-i18n="avatar.scale">TAILLE ESTIMÉE</label>
+                <span id="val-scale" class="mono accent">12 cm</span>
+              </div>
+              <input type="range" id="ctrl-scale" min="0.45" max="1.65" step="0.02" value="1.0" />
+            </div>
+
+            <div class="control-block">
+              <div class="slider-head">
+                <label for="ctrl-pos-y" data-i18n="avatar.posY">HAUTEUR (Y)</label>
+                <span id="val-pos-y" class="mono">0</span>
+              </div>
+              <input type="range" id="ctrl-pos-y" min="-0.35" max="0.35" step="0.01" value="0" />
+            </div>
+
+            <div class="control-block">
+              <div class="slider-head">
+                <label for="ctrl-pos-x" data-i18n="avatar.posX">DÉCALAGE HORIZONTAL (X)</label>
+                <span id="val-pos-x" class="mono">0</span>
+              </div>
+              <input type="range" id="ctrl-pos-x" min="-0.35" max="0.35" step="0.01" value="0" />
+            </div>
+
+            <div class="control-block">
+              <div class="slider-head">
+                <label for="ctrl-rot" data-i18n="avatar.rotation">ROTATION</label>
+                <span id="val-rot" class="mono">0°</span>
+              </div>
+              <input type="range" id="ctrl-rot" min="-180" max="180" step="1" value="0" />
+            </div>
+
+            <div class="control-block">
+              <div class="slider-head">
+                <label for="ctrl-opacity" data-i18n="avatar.opacity">INTENSITÉ ENCRE</label>
+                <span id="val-opacity" class="mono">95%</span>
+              </div>
+              <input type="range" id="ctrl-opacity" min="0.35" max="1" step="0.01" value="0.95" />
+            </div>
+
+            <div class="control-block">
+              <label class="control-label" data-i18n="avatar.finish">FINITION MANNEQUIN</label>
+              <div class="finish-row">
+                <button type="button" class="vp-chip active" data-mannequin-mat="chrome">CHROME</button>
+                <button type="button" class="vp-chip" data-mannequin-mat="hologram">HOLOGRAM</button>
+                <button type="button" class="vp-chip" data-mannequin-mat="matte">MATTE SKIN</button>
+              </div>
+            </div>
+
+            <button type="button" class="btn-cyber btn-primary btn-full" id="btn-book-from-avatar">
+              <span data-i18n="avatar.bookPlacement">RÉSERVER AVEC CET EMPLACEMENT</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         04 // ARTIFACTS SHOP (PENDANTS & FIGURINES)
+    ====================================================== -->
+    <section id="artifacts" class="section-artifacts">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">SECTOR 04 // PHYSICAL RELICS</span>
+            <h2 class="section-title" data-i18n="shop.title">BOUTIQUE ARTIFACTS</h2>
+          </div>
+          <p class="section-lead" data-i18n="shop.lead">
+            Pendentifs sculptés et figurines 3D créés par Chloé en petites éditions. Paiement sécurisé prêt pour Stripe (micro-entreprise FR).
+          </p>
+        </div>
+
+        <div class="artifacts-grid" id="artifacts-grid">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="payment-trust-bar hud-panel">
+          <div class="trust-item">
+            <span class="trust-icon">🔒</span>
+            <div>
+              <strong data-i18n="trust.t1">Paiement 100% sécurisé via Stripe</strong>
+              <p data-i18n="trust.d1">Aucune donnée bancaire stockée sur le site : CB, Apple Pay &amp; Google Pay gérés par Stripe Checkout.</p>
+            </div>
+          </div>
+          <div class="trust-item">
+            <span class="trust-icon">📦</span>
+            <div>
+              <strong data-i18n="trust.t2">Expédition suivie depuis Rouen</strong>
+              <p data-i18n="trust.d2">Envoi protégé en France &amp; Europe avec certificat d'authenticité numéroté.</p>
+            </div>
+          </div>
+          <div class="trust-item">
+            <span class="trust-icon">✨</span>
+            <div>
+              <strong data-i18n="trust.t3">Créations originales 3D &amp; main</strong>
+              <p data-i18n="trust.d3">Modélisés sur Blender, imprimés et finis à la main dans l'atelier Eyebot.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         05 // PHOTO GALLERY
+    ====================================================== -->
+    <section id="galerie" class="section-gallery">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">SECTOR 05 // VISUAL ARCHIVES</span>
+            <h2 class="section-title" data-i18n="gallery.title">GALERIE ARCHIVES</h2>
+          </div>
+          <div class="gallery-filters" id="gallery-filters">
+            <button type="button" class="filter-chip active" data-gal-filter="all" data-i18n="gallery.all">TOUT</button>
+            <button type="button" class="filter-chip" data-gal-filter="creature" data-i18n="gallery.creatures">CRÉATURES</button>
+            <button type="button" class="filter-chip" data-gal-filter="flora" data-i18n="gallery.flora">FLORE ALIEN</button>
+            <button type="button" class="filter-chip" data-gal-filter="artifact" data-i18n="gallery.artifacts">3D &amp; ARTIFACTS</button>
+          </div>
+        </div>
+
+        <div class="gallery-grid" id="gallery-grid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         06 // CONTACT & SOCIAL TRANSMISSIONS
+    ====================================================== -->
+    <section id="contact" class="section-contact">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">SECTOR 06 // TRANSMISSION</span>
+            <h2 class="section-title" data-i18n="contact.title">CONTACT &amp; RÉSEAUX</h2>
+          </div>
+          <p class="section-lead" data-i18n="contact.lead">
+            Projet sur-mesure, question sur un flash, cicatrisé ou commande spéciale d'artifact ? Envoie une transmission directe.
+          </p>
+        </div>
+
+        <div class="contact-layout">
+          <div class="contact-info hud-panel">
+            <span class="panel-tag">STUDIO // COORDINATES</span>
+            <h3>BLACK DAHLIA TATTOO SHOP</h3>
+            <p class="contact-loc">📍 Rouen, Normandie — France · Safe Space 🏳️‍🌈</p>
+            <p class="contact-note" data-i18n="contact.studioNote">
+              Résidente chez @black.dahlia_tattooshop. Rendez-vous uniquement sur réservation avec dépôt d'arrhes.
+            </p>
+
+            <div class="social-links-grid">
+              <a href="https://www.instagram.com/eyebot.tattoo/" target="_blank" rel="noopener noreferrer" class="social-card">
+                <span class="social-badge">IG</span>
+                <div>
+                  <strong>@eyebot.tattoo</strong>
+                  <span>Instagram · Flashs, 3D &amp; Reels</span>
+                </div>
+                <span class="arrow">↗</span>
+              </a>
+              <a href="https://www.instagram.com/black.dahlia_tattooshop/" target="_blank" rel="noopener noreferrer" class="social-card">
+                <span class="social-badge">ST</span>
+                <div>
+                  <strong>@black.dahlia_tattooshop</strong>
+                  <span>Salon résident · Rouen</span>
+                </div>
+                <span class="arrow">↗</span>
+              </a>
+              <a href="mailto:contact@eyebot.tattoo" class="social-card">
+                <span class="social-badge">@</span>
+                <div>
+                  <strong>contact@eyebot.tattoo</strong>
+                  <span data-i18n="contact.emailSub">Projets custom &amp; collaborations</span>
+                </div>
+                <span class="arrow">↗</span>
+              </a>
+            </div>
+
+            <div class="faq-box">
+              <span class="panel-tag">INFO RDV // PROTOCOLE</span>
+              <ul>
+                <li data-i18n="contact.faq1">✦ Un dépôt d'arrhes (50€) bloque définitivement ton flash et ton créneau.</li>
+                <li data-i18n="contact.faq2">✦ Les arrhes sont déduites du prix total le jour de la séance.</li>
+                <li data-i18n="contact.faq3">✦ Personnes majeures (18+) uniquement. Retouches incluses sous 3 mois.</li>
+              </ul>
+            </div>
+          </div>
+
+          <form class="contact-form hud-panel" id="contact-form">
+            <span class="panel-tag">NEW TRANSMISSION // CUSTOM PROJECT</span>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label for="c-name" data-i18n="form.name">NOM / PSEUDO *</label>
+                <input type="text" id="c-name" required placeholder="Alex / @pseudo" />
+              </div>
+              <div class="field">
+                <label for="c-email" data-i18n="form.email">EMAIL *</label>
+                <input type="email" id="c-email" required placeholder="toi@exemple.fr" />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label for="c-subject" data-i18n="form.subject">TYPE DE DEMANDE</label>
+                <select id="c-subject">
+                  <option value="custom">Projet Tattoo Sur-Mesure</option>
+                  <option value="flash">Question sur un Flash</option>
+                  <option value="artifact">Commande Pendentif / Figurine</option>
+                  <option value="collab">Collaboration / Guest</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="c-zone" data-i18n="form.zone">ZONE &amp; TAILLE (SI TATTOO)</label>
+                <input type="text" id="c-zone" placeholder="Ex: Avant-bras, ~12cm" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="c-message" data-i18n="form.message">DESCRIPTION DU PROJET *</label>
+              <textarea id="c-message" rows="5" required placeholder="Décris ta créature, tes couleurs préférées, tes disponibilités..."></textarea>
+            </div>
+
+            <button type="submit" class="btn-cyber btn-primary btn-full">
+              <span data-i18n="form.send">ENVOYER LA TRANSMISSION</span>
+            </button>
+            <p class="form-feedback" id="contact-feedback" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="hud-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="brand-name">EYEBOT<span class="accent">.TATTOO</span></span>
+        <span class="footer-meta">© 2026 Chloé Munoz · Alien Psychedelic Tattoo &amp; 3D Art · Rouen</span>
+      </div>
+      <div class="footer-right">
+        <span class="mono">FIRST DRAFT PROTOTYPE · READY FOR BLENDER .GLB &amp; STRIPE</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================
+       MODAL: FLASH RESERVATION & DEPOSIT (ARRHES)
+  ====================================================== -->
+  <div class="modal-backdrop" id="booking-modal" hidden role="dialog" aria-modal="true" aria-labelledby="booking-title">
+    <div class="modal-window hud-panel">
+      <button type="button" class="modal-close" data-close-modal="booking-modal" aria-label="Fermer">✕</button>
+      <div class="modal-kicker">RESERVATION PROTOCOL // DÉPÔT D'ARRHES</div>
+      <h2 id="booking-title" data-i18n="booking.title">RÉSERVER UN FLASH</h2>
+
+      <div class="booking-grid">
+        <div class="booking-preview" id="booking-preview">
+          <!-- Populated dynamically -->
+        </div>
+
+        <form id="booking-form" class="booking-form">
+          <div class="field">
+            <label for="b-flash-select" data-i18n="booking.flashSelect">FLASH SÉLECTIONNÉ</label>
+            <select id="b-flash-select"></select>
+          </div>
+
+          <div class="form-row-2">
+            <div class="field">
+              <label for="b-zone" data-i18n="booking.zone">EMPLACEMENT</label>
+              <input type="text" id="b-zone" required placeholder="Avant-bras droit" />
+            </div>
+            <div class="field">
+              <label for="b-size" data-i18n="booking.size">TAILLE SOUHAITÉE</label>
+              <input type="text" id="b-size" required placeholder="12 cm" />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="field">
+              <label for="b-name" data-i18n="form.name">NOM / PRÉNOM *</label>
+              <input type="text" id="b-name" required placeholder="Camille L." />
+            </div>
+            <div class="field">
+              <label for="b-email" data-i18n="form.email">EMAIL *</label>
+              <input type="email" id="b-email" required placeholder="camille@exemple.fr" />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="field">
+              <label for="b-insta">INSTAGRAM</label>
+              <input type="text" id="b-insta" placeholder="@toncompte" />
+            </div>
+            <div class="field">
+              <label for="b-date" data-i18n="booking.date">DISPONIBILITÉ SOUHAITÉE</label>
+              <input type="date" id="b-date" required />
+            </div>
+          </div>
+
+          <div class="deposit-summary">
+            <div class="dep-row">
+              <span data-i18n="booking.estTotal">Tarif estimé séance</span>
+              <span class="mono" id="b-total-price">220€</span>
+            </div>
+            <div class="dep-row highlight">
+              <span data-i18n="booking.depositNow">Arrhes à régler maintenant (déduites du total)</span>
+              <span class="mono accent" id="b-deposit-price">50€</span>
+            </div>
+            <p class="dep-note" data-i18n="booking.stripeNote">
+              Mode prototype v1 : simule la redirection vers Stripe Checkout sécurisé (CB / Apple Pay).
+            </p>
+          </div>
+
+          <label class="checkbox-row">
+            <input type="checkbox" id="b-confirm" required />
+            <span data-i18n="booking.confirm">Je confirme avoir 18+ ans et j'accepte les conditions d'arrhes.</span>
+          </label>
+
+          <button type="submit" class="btn-cyber btn-primary btn-full">
+            <span data-i18n="booking.payBtn">BLOQUER LE FLASH — RÉGLER 50€ D'ARRHES</span>
+          </button>
+          <div class="booking-success" id="booking-success" hidden></div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================
+       DRAWER: ARTIFACT SHOP CART (INVENTAIRE)
+  ====================================================== -->
+  <div class="drawer-backdrop" id="cart-drawer" hidden role="dialog" aria-modal="true" aria-label="Inventaire">
+    <div class="drawer-panel hud-panel">
+      <div class="drawer-head">
+        <div>
+          <span class="modal-kicker">CARGO // INVENTORY</span>
+          <h2 data-i18n="cart.title">TON INVENTAIRE</h2>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="cart-drawer" aria-label="Fermer">✕</button>
+      </div>
+
+      <div class="cart-items" id="cart-items"></div>
+
+      <div class="cart-footer">
+        <div class="dep-row">
+          <span data-i18n="cart.shipping">Livraison suivie (France)</span>
+          <span class="mono" id="cart-shipping">6€</span>
+        </div>
+        <div class="dep-row highlight">
+          <span data-i18n="cart.total">TOTAL</span>
+          <span class="mono accent" id="cart-total">0€</span>
+        </div>
+        <button type="button" class="btn-cyber btn-primary btn-full" id="btn-checkout-cart">
+          <span data-i18n="cart.checkout">COMMANDER VIA STRIPE (DEMO)</span>
+        </button>
+        <p class="form-feedback" id="cart-feedback" role="status"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================
+       MODAL: GALLERY LIGHTBOX
+  ====================================================== -->
+  <div class="modal-backdrop" id="lightbox-modal" hidden role="dialog" aria-modal="true" aria-label="Aperçu">
+    <div class="lightbox-window hud-panel">
+      <button type="button" class="modal-close" data-close-modal="lightbox-modal" aria-label="Fermer">✕</button>
+      <img id="lightbox-img" src="" alt="" />
+      <div class="lightbox-meta">
+        <span class="mono accent" id="lightbox-tag"></span>
+        <h3 id="lightbox-title"></h3>
+        <p id="lightbox-desc"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="hud-toast" id="hud-toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
